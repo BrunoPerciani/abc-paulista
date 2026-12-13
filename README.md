@@ -1,1 +1,39 @@
-# abc-paulista
+# Infraestrutura Verde Urbana no ABC Paulista
+
+Repositório do projeto de Iniciação Científica **"Desenvolvimento e aplicação de um framework multicritério para priorização de implementação de Infraestrutura Verde Urbana no ABC Paulista"** (UFABC, Edital 02/2026 da Pró-reitoria de Pesquisa).
+
+- **Autor:** Bruno Zomignani Perciani
+- **Orientador:** Prof. Victor Fernandez Nascimento
+- **Área:** Sensoriamento Remoto e Planejamento Urbano
+- **Status:** em andamento (dados de sensoriamento remoto ainda não processados)
+
+## Área de estudo
+
+Os sete municípios do ABC Paulista (Região Metropolitana de São Paulo), delimitados a partir da malha municipal do IBGE (2025). Sistema de referência dos dados processados: SIRGAS 2000 / UTM 23S (EPSG:31983).
+
+![Localização da região do ABC Paulista](figures/01_localizacao_abc_paulista.png)
+
+## Método
+
+Resumo das etapas em [`docs/methodology.md`](docs/methodology.md). Fluxograma: [`figures/methodology.png`](figures/methodology.png).
+
+## Estrutura
+
+| Pasta | Conteúdo |
+|---|---|
+| `data/raw/` | Origem e instruções de download dos dados brutos (os arquivos brutos não são versionados) |
+| `data/processed/` | Dados recortados e preparados para a análise |
+| `scripts/gee/` | Scripts do Google Earth Engine (EVI, NDBI, LST) |
+| `scripts/analysis/` | Normalização, matriz de prioridade, estatísticas e Kernel |
+| `qgis/` | Projeto QGIS |
+| `results/` | Tabelas e saídas da análise |
+| `figures/` | Mapas e figuras |
+| `docs/` | Documentação do método |
+
+## Licença
+
+Código sob licença MIT ([`LICENSE`](LICENSE)). Dados, figuras e documentação sob CC BY 4.0. Veja [`LICENSE`](LICENSE).
+
+## Como citar
+
+Veja [`CITATION.cff`](CITATION.cff).
