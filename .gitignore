@@ -1,0 +1,23 @@
+# Dados brutos e rasters grandes (ver data/raw/README.md)
+data/raw/*
+!data/raw/README.md
+*.tif
+*.tiff
+*.zip
+
+# QGIS
+*.qgz~
+*.qgs~
+*.gpkg-shm
+*.gpkg-wal
+*.aux.xml
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
