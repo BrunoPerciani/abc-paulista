@@ -26,7 +26,7 @@ var P = {
   assetSetores:    'projects/SEU_PROJETO/assets/abc/setores_abc_2022',
   assetGrade:      'projects/SEU_PROJETO/assets/abc/grade_abc_2022',
 
-  // --- Campos das tabelas do IBGE (CONFERIR nos arquivos baixados) ---
+  // --- Campos das tabelas do IBGE (conferidos nos arquivos em 23/12/2026) ---
   campoSituacao: 'SITUACAO',  // setores 2022: situação urbana/rural
   valorUrbano:   'Urbana',    // valor que marca o setor urbano
   campoIdSetor:  'CD_SETOR',
