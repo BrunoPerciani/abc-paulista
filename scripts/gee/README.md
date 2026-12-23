@@ -66,9 +66,9 @@ Os arquivos exportados não entram no Git (ver `data/raw/README.md`): os GeoTIFF
 - `User memory limit exceeded` ou `Computation timed out` no Console: é só a prévia; a exportação em Tasks costuma passar. Se a exportação falhar, aumente `tileScale` em `modulo.js` para 8 ou 16.
 - Campo não encontrado: veja o exemplo impresso pelo script 01 e corrija o nome do campo em `modulo.js`.
 
-## Escolhas de implementação a confirmar
+## Escolhas de implementação (validadas pelo Bruno em 23/12/2026)
 
-O briefing não fixa estes pontos. A escolha feita está no código e pode mudar:
+Pontos que o briefing não fixava, decididos depois e registrados na Fase B1 do plano de ação:
 
 1. **Células urbanas**: entra a célula de 200 m cujo **centroide** cai num setor urbano.
 2. **Borda de 500 m**: só amplia a área de processamento e dos GeoTIFFs (evita efeito de borda). As estatísticas usam as células e os setores sem a borda.
