@@ -8,7 +8,7 @@ Registro cronológico de descobertas, correções de dados e mudanças de proces
 - **Arquivos:** `scripts/gee/modulo.js`, `01_area_estudo.js`, `02_sentinel2_indices.js`, `03_landsat_lst.js`, `04_estatisticas_zonais.js`.
 - **O que fazem:** máscara urbana (setores urbanos 2022 + 500 m), NDVI, EVI2 e NDBI do Sentinel-2 a 10 m, LST do Landsat 8 e 9, medianas dos verões 2021–22 e 2022–23 com nº de observações válidas, e estatísticas por célula de 200 m e por setor.
 - **Provisório:** limiar do Cloud Score+ em 0,60 e filtro de `ST_QA` desligado, até a decisão na conversa de metodologia. Os arquivos exportados com esses valores servem para conferência, não para o texto.
-- **Escolhas de implementação a confirmar:** ver `scripts/gee/README.md`, seção "Escolhas de implementação a confirmar".
+- **Escolhas de implementação:** as 5 listadas em `scripts/gee/README.md` (centroide, borda só no processamento, verões juntos, B11 por vizinho mais próximo, bit 0 da QA_PIXEL) foram validadas pelo Bruno em 23/12/2026.
 - **Resultados:** ainda nenhum. Os scripts não foram rodados.
 
 ## 23/12/2026: vetores do IBGE preparados para o GEE
@@ -19,5 +19,4 @@ Registro cronológico de descobertas, correções de dados e mudanças de proces
 - **Células:** 8.727 de 200 m com centroide em setor urbano, das quais 1.898 sem moradores. População somada: 2.667.012.
 - **Fora da seleção:** células com centroide no ABC que somam 35.823 moradores (1,3%), em setor rural ou sem setor no centroide. As células de 1 km não ocupam área urbana (sobreposição de 0,0 km²).
 - **Situação detalhada (`CD_SIT`) dentro da máscara:** código 1, 224,2 km² e 2.466.313 moradores; código 2, 89,9 km² e 122.083; código 3, 34,2 km² e 78.616.
-- **Escolhas de implementação:** as cinco listadas em `scripts/gee/README.md` foram validadas pelo Bruno em 23/12/2026.
 - **Áreas** calculadas em EPSG:31983. **Imagens:** nada foi processado no GEE ainda.
