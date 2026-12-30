@@ -15,7 +15,9 @@ Os sete municípios do ABC Paulista (Região Metropolitana de São Paulo), delim
 
 ## Método
 
-Resumo das etapas em [`docs/methodology.md`](docs/methodology.md). Fluxograma: [`figures/methodology.png`](figures/methodology.png).
+Metodologia fechada em 23/12/2026, resumida em [`docs/methodology.md`](docs/methodology.md). Em quatro fases: (A) células urbanas de 200 m da Grade Estatística 2022; (B) NDVI, EVI2 e NDBI do Sentinel-2 e LST do Landsat no Google Earth Engine, com cobertura do solo por IA; (C) subíndices de necessidade ambiental e demanda social, acesso a verde por 2SFCA e matriz de prioridade 3 × 3; (D) robustez, comparação das Favelas e Comunidades Urbanas, municípios e hotspots (Gi\*).
+
+O fluxograma em [`figures/methodology.png`](figures/methodology.png) é o da versão 0.1 do projeto; o da metodologia nova ainda será feito.
 
 ## Estrutura
 
@@ -23,8 +25,8 @@ Resumo das etapas em [`docs/methodology.md`](docs/methodology.md). Fluxograma: [
 |---|---|
 | `data/raw/` | Origem e instruções de download dos dados brutos (os arquivos brutos não são versionados) |
 | `data/processed/` | Dados recortados e preparados para a análise |
-| `scripts/gee/` | Scripts do Google Earth Engine (EVI, NDBI, LST) |
-| `scripts/analysis/` | Normalização, matriz de prioridade, estatísticas e Kernel |
+| `scripts/gee/` | Scripts do Google Earth Engine (NDVI, EVI2, NDBI, LST, estatísticas zonais) |
+| `scripts/analysis/` | Preparação dos dados, subíndices, acesso a verde, matriz de prioridade, robustez e hotspots |
 | `qgis/` | Projeto QGIS |
 | `results/` | Tabelas e saídas da análise |
 | `figures/` | Mapas e figuras |
