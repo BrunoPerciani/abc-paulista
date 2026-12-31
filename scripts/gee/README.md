@@ -35,13 +35,13 @@ Todos os valores ficam na seção PARÂMETROS de `modulo.js`. Quando os limiares
 
 ### 2. Subir os vetores (assets)
 
-O GEE não lê GeoPackage. No QGIS, exporte cada camada como **shapefile** (Exportar → Salvar feições como → ESRI Shapefile), recortada para o ABC para ficar leve, e compacte os arquivos `.shp`, `.shx`, `.dbf` e `.prj` de cada uma num `.zip`.
+O GEE não lê GeoPackage, então os três vetores vão como shapefile compactado (`.zip`). Eles são gerados por `scripts/analysis/prepara_assets_gee.py`, a partir dos arquivos do IBGE listados em `data/raw/README.md`, já recortados para o ABC.
 
-| Asset | Origem | Nome sugerido no GEE |
-|---|---|---|
-| Municípios do ABC | `Vectors/ABC Paulista.gpkg` (IBGE 2025) | `abc/municipios_abc_2025` |
-| Setores censitários 2022 do ABC | malha de setores do Censo 2022 (IBGE) | `abc/setores_abc_2022` |
-| Grade Estatística 2022 do ABC | IBGE, recortes para fins estatísticos | `abc/grade_abc_2022` |
+| Arquivo | Origem | Feições | Nome no GEE |
+|---|---|---|---|
+| `municipios_abc_2025.zip` | malha municipal do IBGE 2025 | 7 | `abc/municipios_abc_2025` |
+| `setores_abc_2022.zip` | malha de setores do Censo 2022 | 5.843 | `abc/setores_abc_2022` |
+| `grade_abc_2022.zip` | Grade Estatística 2022, quadrante ID_25 | 16.170 | `abc/grade_abc_2022` |
 
 No Code Editor: aba **Assets** → **NEW** → **Shape files** → escolha o `.zip` → em *Asset ID* use o nome da tabela (crie antes a pasta `abc`) → **Upload**. O andamento aparece na aba **Tasks**.
 
@@ -54,7 +54,18 @@ No Code Editor: aba **Assets** → **NEW** → **Shape files** → escolha o `.z
 
 ### 4. Rodar, nesta ordem
 
-1. **`01_area_estudo`**: clique em **Run**. No Console, confira os campos dos assets (o script imprime um setor e uma célula de exemplo e os valores do campo de situação). Se os nomes forem diferentes dos de `modulo.js` (`SITUACAO`, `Urbana`, `CD_SETOR`, `CD_MUN`, `ID_UNICO`, `TOTAL`), corrija-os lá. Anote na memória de cálculo as áreas, o número de setores e células e a população.
+1. **`01_area_estudo`**: clique em **Run** e compare o Console com os valores abaixo, calculados fora do GEE por `prepara_assets_gee.py`. Diferenças pequenas de área são esperadas (o GEE mede no elipsoide; aqui foi em UTM 23S). Se o número de setores ou de células for muito diferente, pare e confira o upload.
+
+   | Item | Valor esperado |
+   |---|---|
+   | Municípios | 7 |
+   | Setores urbanos | 5.718 |
+   | Área do ABC | 827,4 km² |
+   | Máscara urbana | 348,1 km² |
+   | Área de processamento (+500 m) | 502,7 km² |
+   | Células urbanas de 200 m | 8.727 |
+   | População nessas células | 2.667.012 |
+
 2. **`02_sentinel2_indices`** e **`03_landsat_lst`**: **Run**, olhe o mapa e o Console, depois vá em **Tasks** e clique em **RUN** em cada exportação. Os GeoTIFFs vão para a pasta `GEE_abc_paulista` do seu Google Drive.
 3. **`04_estatisticas_zonais`**: **Run** e depois **RUN** nas duas tarefas. Os CSVs vão para a mesma pasta.
 
