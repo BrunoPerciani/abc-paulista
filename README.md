@@ -1,6 +1,6 @@
 # Infraestrutura Verde Urbana no ABC Paulista
 
-Repositório do artigo **"Development of a Multi-Criteria Framework for Urban Green Infrastructure implementation in the ABC Paulista Region"**, desenvolvido no projeto de Iniciação Científica "Desenvolvimento e aplicação de um framework multicritério para priorização de implementação de Infraestrutura Verde Urbana no ABC Paulista" (UFABC, Edital 02/2026 da Pró-reitoria de Pesquisa).
+Repositório do artigo **"Development of a Multi-Criteria Framework for Urban Green Infrastructure implementation in the ABC Paulista Region"**, desenvolvido no projeto de Iniciação Científica "Desenvolvimento de um Framework Multicritério para Implementação de Infraestrutura Verde Urbana na Região do ABC Paulista" (UFABC). O projeto foi submetido ao Edital 02/2026 da Pró-reitoria de Pesquisa com um título anterior.
 
 - **Autor:** Bruno Zomignani Perciani
 - **Orientador:** Prof. Victor Fernandez Nascimento
